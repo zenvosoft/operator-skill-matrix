@@ -1,0 +1,6 @@
+{{define "content"}}
+<div class="page-head"><h1>Skills</h1>{{if can $ "supervisor"}}<a class="button" href="/skills/new">Add a skill</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>Category</th><th>Valid for</th><th>Lapses without practice</th><th class="num">Target</th><th></th></tr></thead>
+<tbody>{{range .D}}<tr><td><a href="/skills/{{.ID}}">{{.Code}}</a></td><td>{{.Name}}</td><td>{{.Category}}</td><td>{{if .Months}}{{.Months}} months{{else}}No end{{end}}</td><td>{{if .Lapse}}after {{.Lapse}} days{{else}}Never{{end}}</td><td class="num">{{.Target}}</td><td>{{if .Strict}}{{badge "bad" "Strict"}}{{end}}{{if not .Active}} {{badge "muted" "Not active"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">No skills yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

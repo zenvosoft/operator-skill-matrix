@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>{{.D.Day}}, {{.D.Shift}}</h1><div class="actions"><button type="button" data-print>Print</button><a class="button ghost" href="/plan?day={{.D.Day}}&amp;shift={{.D.Shift}}">Back</a></div></div>
+{{if .D.Problems}}<p class="flash warn">Problems in this plan: {{.D.Problems}}. Solve them before the shift starts.</p>{{end}}
+<div class="table-wrap"><table><thead><tr><th>Station</th><th>Line</th><th>People</th><th class="num">Open</th></tr></thead><tbody>{{range .D.Rows}}<tr><td><strong>{{.Station.Code}}</strong> {{.Station.Name}}</td><td>{{.Station.Line}}</td><td>{{range .Placed}}{{.Operator.Name}}{{if .Assignment.Trainee}} (trainee){{end}}{{if .Exception.ID}} (exception){{end}}{{if .Problem}}: {{.Problem}}{{end}}<br>{{end}}</td><td class="num">{{if .Open}}{{.Open}}{{end}}</td></tr>{{end}}</tbody></table></div>
+{{end}}

@@ -1,0 +1,10 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit skill{{else}}Add a skill{{end}}</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "category" "Category" "text" "maxlength=40"}}{{input .D.F "months" "Valid for months (0: no end)" "number" "required" "min=0" "max=240"}}{{input .D.F "lapse" "Lapses after days without practice (0: never)" "number" "required" "min=0" "max=3650"}}{{input .D.F "target" "People who should be able to work alone" "number" "required" "min=0"}}</div>
+{{checkbox .D.F "strict" "Strict: no exception allowed, for example a licence"}}
+{{textarea .D.F "notes" "How it is assessed, and which rule sets the validity" "maxlength=2000"}}
+{{if .D.ID}}{{checkbox .D.F "active" "Active"}}{{end}}
+<p class="hint">A new validity applies to assessments made from now on. The days without practice apply at once to everybody.</p>
+<button type="submit">Save</button></form>
+{{end}}

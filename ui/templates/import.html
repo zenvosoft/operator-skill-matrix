@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Import certifications</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D}}
+<p>Copy the lines from a spreadsheet or paste CSV text. Columns: personnel number, skill code, level (1 to 4), day of the assessment (2026-05-31), assessor and, if wanted, the last valid day. People and skills must exist. If one line is wrong, nothing is stored.</p>
+{{textarea .D "text" "Table" "required" "rows=14" "maxlength=200000"}}
+<button type="submit">Import</button></form>
+{{end}}

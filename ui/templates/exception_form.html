@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Allow an exception for <a href="/operators/{{.D.Operator.ID}}">{{.D.Operator.Label}}</a></h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "station_id" "Station" .D.Stations "required"}}{{input .D.F "from" "From" "date" "required"}}{{input .D.F "until" "Last day" "date" "required"}}</div>
+{{textarea .D.F "reason" "Reason, and how the risk is covered" "required" "maxlength=300"}}
+<p class="hint">Up to {{.D.Longest}} days. Skills marked as strict, such as licences, allow no exception.</p>
+<button type="submit">Allow</button></form>
+{{end}}

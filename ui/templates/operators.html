@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>People</h1>{{if can $ "supervisor"}}<a class="button" href="/operators/new">Add a person</a>{{end}}</div>
+<form method="get" class="filters"><input type="search" name="q" value="{{.D.Search}}" placeholder="Number, name, team" aria-label="Search"><button type="submit">Search</button></form>
+<div class="table-wrap"><table><thead><tr><th>Number</th><th>Name</th><th>Team</th><th>State</th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.Number}}</td><td><a href="/operators/{{.ID}}">{{.Name}}</a></td><td>{{.Team}}</td><td>{{if .Active}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Not active"}}{{end}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">Nobody found.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

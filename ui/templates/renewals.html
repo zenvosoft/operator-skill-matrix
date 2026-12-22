@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Renewals</h1><a class="button ghost" href="/renewals.csv">Export CSV</a></div>
+<p>Certifications that have ended, or end within {{.D.Warn}} days.</p>
+<div class="table-wrap"><table><thead><tr><th>Last valid day</th><th>Person</th><th>Skill</th><th>State</th><th>Ends by</th><th>Stations that need it</th><th></th></tr></thead>
+<tbody>{{range .D.Rows}}<tr><td>{{.EndsOn}}</td><td><a href="/operators/{{.Operator.ID}}">{{.Operator.Name}}</a></td><td>{{.Skill.Label}}</td><td>{{template "standing" .Standing}}</td><td>{{.Why}}</td><td>{{join .Stations ", "}}</td><td>{{if .Planned}}{{badge "info" "Training planned"}}{{end}}{{if can $ "supervisor"}} <a href="/operators/{{.Operator.ID}}/certify?skill={{.Skill.ID}}">Certify again</a>{{end}}</td></tr>
+{{else}}<tr><td colspan="7" class="empty">Nothing ends soon.</td></tr>{{end}}</tbody></table></div>{{pager .D.Pager}}
+{{end}}

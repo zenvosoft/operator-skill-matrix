@@ -1,0 +1,10 @@
+{{define "content"}}
+{{$k := .D.Count.Skill}}
+<div class="page-head"><h1>{{$k.Label}}{{if $k.Strict}} {{badge "bad" "Strict"}}{{end}}{{if not $k.Active}} {{badge "muted" "Not active"}}{{end}}</h1>{{if can $ "supervisor"}}<a class="button ghost" href="/skills/{{$k.ID}}/edit">Edit</a>{{end}}</div>
+<div class="stats"><div class="stat{{if .D.Count.Missing}} bad{{end}}"><strong>{{.D.Count.Alone}} / {{$k.Target}}</strong><span>Can work alone / target</span></div><div class="stat"><strong>{{.D.Count.Trainers}}</strong><span>Can train others</span></div><div class="stat{{if .D.Count.Ending}} warn{{end}}"><strong>{{.D.Count.Ending}}</strong><span>End soon</span></div></div>
+<section class="card"><dl class="facts"><dt>Validity</dt><dd>{{if $k.Months}}{{$k.Months}} months{{else}}No end{{end}}</dd><dt>Practice</dt><dd>{{if $k.Lapse}}Lapses after {{$k.Lapse}} days without practice{{else}}Not required{{end}}</dd><dt>Assessment</dt><dd class="pre">{{$k.Notes}}</dd><dt>Needed at</dt><dd>{{range .D.Stations}}<a href="/stations/{{.Station.ID}}">{{.Station.Code}}</a> level {{.Level}}<br>{{else}}No station{{end}}</dd></dl></section>
+<h2>People</h2>
+<div class="table-wrap"><table><thead><tr><th>Person</th><th>Team</th><th>Certified level</th><th>State</th><th>Detail</th></tr></thead><tbody>{{range .D.Holders}}<tr><td><a href="/operators/{{.Operator.ID}}">{{.Operator.Name}}</a></td><td>{{.Operator.Team}}</td><td>{{.Standing.Cert.LevelText}}</td><td>{{template "standing" .Standing}}</td><td>{{.Standing.Text}}</td></tr>
+{{else}}<tr><td colspan="5" class="empty">Nobody has this skill.</td></tr>{{end}}</tbody></table></div>
+<h2>History</h2>{{template "history" .D.History}}
+{{end}}

@@ -1,0 +1,8 @@
+{{define "content"}}
+<div class="page-head"><h1>Reports</h1><a class="button ghost" href="/reports.csv">Export CSV</a></div>
+<section class="card"><h2>Stations that reach their target</h2>{{bars .D.Months}}<p class="hint">Stations with at least the target number of qualified people ÷ all stations × 100, at the end of each month and today. It uses today's people, stations and requirements for the whole period, so the line shows the effect of training only.</p></section>
+<h2>Flexibility: {{.D.Average}} stations per person on average</h2>
+<div class="table-wrap"><table><thead><tr><th>Person</th><th>Team</th><th class="num">Stations of {{.D.R.Total}}</th><th>Codes</th></tr></thead><tbody>{{range .D.R.People}}<tr><td><a href="/operators/{{.Operator.ID}}">{{.Operator.Name}}</a></td><td>{{.Operator.Team}}</td><td class="num">{{.Able}}</td><td>{{.Stations}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No people yet.</td></tr>{{end}}</tbody></table></div>
+<h2>Skills against their target</h2>
+<div class="table-wrap"><table><thead><tr><th>Skill</th><th class="num">Can work alone</th><th class="num">Target</th><th class="num">Missing</th><th class="num">Trainers</th><th class="num">End soon</th></tr></thead><tbody>{{range .D.R.Skills}}<tr><td><a href="/skills/{{.Skill.ID}}">{{.Skill.Label}}</a></td><td class="num">{{.Alone}}</td><td class="num">{{.Skill.Target}}</td><td class="num">{{if .Missing}}{{badge "bad" (printf "%d" .Missing)}}{{end}}</td><td class="num">{{.Trainers}}</td><td class="num">{{.Ending}}</td></tr>{{else}}<tr><td colspan="6" class="empty">No skills yet.</td></tr>{{end}}</tbody></table></div>
+{{end}}

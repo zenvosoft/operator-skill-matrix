@@ -1,0 +1,7 @@
+{{define "content"}}
+<div class="page-head"><h1>Training</h1>{{if can $ "operator"}}<a class="button" href="/trainings/new">Plan a training</a>{{end}}</div>
+<form method="get" class="filters"><select name="status" aria-label="State">{{range .D.States}}<option value="{{.Value}}"{{if eq .Value $.D.Status}} selected{{end}}>{{.Label}}</option>{{end}}</select><button type="submit">Show</button></form>
+{{if .D.Rows}}{{template "trainings" .D.Rows}}{{else}}<p class="empty">No trainings.</p>{{end}}{{pager .D.Pager}}
+{{if and (eq .D.Status "open") .D.Rows (can $ "operator")}}<details class="card"><summary>Cancel a training</summary>{{range .D.Rows}}<div class="person"><span>{{.Operator.Name}}, {{.Skill.Code}}</span><form method="post" action="/trainings/{{.Plan.ID}}/cancel">{{csrf $}}<button class="ghost" type="submit">Cancel it</button></form></div>{{end}}</details>{{end}}
+<p class="hint">A training is finished automatically when the person is certified at the target level.</p>
+{{end}}

@@ -1,0 +1,9 @@
+{{define "content"}}
+{{$o := .D.Operator}}
+<div class="page-head"><h1>Skill card</h1><div class="actions"><button type="button" data-print>Print</button><a class="button ghost" href="/operators/{{$o.ID}}">Back</a></div></div>
+<section class="card"><dl class="facts"><dt>Name</dt><dd>{{$o.Name}}</dd><dt>Number</dt><dd>{{$o.Number}}</dd><dt>Team</dt><dd>{{$o.Team}}</dd><dt>As of</dt><dd>{{.D.Day}}</dd></dl></section>
+<div class="table-wrap"><table><thead><tr><th>Skill</th><th>Level</th><th>Valid until</th><th>Assessed by</th></tr></thead><tbody>{{range .D.Skills}}{{if .Standing.Level}}<tr><td>{{.Skill.Label}}</td><td>{{.Standing.Cert.LevelText}}</td><td>{{if .Standing.Cert.Until}}{{.Standing.Cert.Until}}{{else}}No end{{end}}</td><td>{{.Standing.Cert.Assessor}}, {{.Standing.Cert.Day}}</td></tr>{{end}}{{end}}</tbody></table></div>
+<p><strong>Qualified for:</strong> {{range .D.Stations}}{{if .Fit.Qualified}}{{.Station.Code}} {{end}}{{end}}</p>
+<div class="sign"><div>Operator</div><div>Assessor</div></div>
+<p class="hint">Only valid skills are listed. The record in the application decides, not this paper.</p>
+{{end}}

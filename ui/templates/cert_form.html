@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Certify <a href="/operators/{{.D.Operator.ID}}">{{.D.Operator.Label}}</a></h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "skill_id" "Skill" .D.Skills "required"}}{{choose .D.F "level" "Level" .D.Levels "required"}}{{input .D.F "day" "Day of the assessment" "date" "required"}}{{input .D.F "until" "Last valid day (empty: by the rule of the skill)" "date"}}{{input .D.F "assessor" "Assessed by" "text" "required" "maxlength=80"}}{{choose .D.F "method" "How" .D.Methods "required"}}</div>
+{{input .D.F "evidence" "Evidence: number of the certificate, place of the test sheet" "text" "maxlength=300"}}
+<p class="hint">The new assessment replaces the earlier one of this skill, also if the level is lower. The earlier one stays in the record.</p>
+<button type="submit">Certify</button></form>
+{{end}}

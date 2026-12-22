@@ -1,0 +1,9 @@
+{{define "content"}}
+<h1>Rules</h1>
+<form method="post" class="card narrow left">{{csrf .}}{{formerror .D}}
+{{input .D "shifts" "Shifts, separated by commas" "text" "required" "maxlength=300"}}
+{{input .D "warn_days" "Announce the end of a certification this many days before" "number" "required" "min=0" "max=730"}}
+{{input .D "exception_days" "Longest exception in days" "number" "required" "min=1" "max=365"}}
+<p class="hint">Plans of a shift that you rename stay under the old name.</p>
+<button type="submit">Save</button></form>
+{{end}}

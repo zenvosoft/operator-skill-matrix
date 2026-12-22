@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit station{{else}}Add a station{{end}}</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "line" "Line" "text" "maxlength=40"}}{{input .D.F "crew" "People needed in a shift" "number" "required" "min=1" "max=50"}}{{input .D.F "target" "People who should be qualified" "number" "required" "min=1"}}{{input .D.F "priority" "Priority, 1 is staffed first" "number" "required" "min=1" "max=9"}}</div>
+{{if .D.ID}}{{checkbox .D.F "active" "Active"}}{{end}}
+<p class="hint">A usual target is the crew times the number of shifts, plus one for absences.</p>
+<button type="submit">Save</button></form>
+{{end}}

@@ -1,0 +1,36 @@
+/* Styles specific to the operator skill matrix. */
+.flash.warn{background:var(--warn-bg);color:var(--warn)}
+.filters .field{margin:0}
+.stat a{color:inherit}
+td .actions{flex-wrap:nowrap}
+.matrix{border-collapse:separate;border-spacing:0}
+.matrix th,.matrix td{padding:.35rem .5rem;text-align:center;white-space:nowrap}
+.matrix th:first-child,.matrix td:first-child{position:sticky;left:0;background:#fff;text-align:left;z-index:1}
+.matrix thead th{vertical-align:bottom}
+.matrix tfoot td{border-top:2px solid var(--line);font-weight:600}
+.lv{display:inline-block;text-align:center;width:2.1rem;line-height:2.1rem;border-radius:5px;font-weight:700;text-decoration:none;background:#eef1f4;color:var(--muted)}
+.lv1{background:#e3edf7;color:#1f4e79}
+.lv2{background:#cfe9e6;color:#0f5a54}
+.lv3{background:#2f9488;color:#fff}
+.lv4{background:#0b4f4a;color:#fff}
+.lv.soon{outline:3px solid #d97706;outline-offset:1px}
+.lv.expired,.lv.lapsed,.lv.revoked{background:var(--bad-bg);color:var(--bad);text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;margin-bottom:1rem}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:1rem;margin-bottom:1.5rem}
+.place{background:#fff;border:1px solid var(--line);border-top:6px solid var(--good);border-radius:8px;padding:1rem 1.25rem}
+.place.open{border-top-color:#d97706}
+.place.wrong{border-top-color:var(--bad)}
+.place h2{font-size:1.1rem;margin:0 0 .5rem}
+.person{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:1px solid var(--line);padding:.45rem 0}
+.person form{margin:0}
+.place form.pick{display:flex;gap:.5rem;margin-top:.7rem}
+.place form.pick select{flex:1;min-width:0}
+.stats+.actions{margin-bottom:1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.pre{white-space:pre-line}
+.crewline{display:flex;flex-wrap:wrap;gap:.75rem;justify-content:center;margin-bottom:4rem}
+.crewline span{background:#fff;border:1px solid var(--line);border-radius:8px;padding:1rem 1.5rem;text-align:center;font-weight:600}
+.crewline b{display:block;font-size:1.6rem;color:var(--accent)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem}
+.sign div{border-top:1px solid #6b7680;padding-top:.4rem}
+@media print{.place{break-inside:avoid}.lv{border:1px solid #6b7680}}

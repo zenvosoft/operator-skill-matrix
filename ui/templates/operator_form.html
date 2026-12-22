@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit person{{else}}Add a person{{end}}</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{input .D.F "number" "Personnel number" "text" "required" "maxlength=20"}}{{input .D.F "name" "Name" "text" "required" "maxlength=80"}}{{input .D.F "team" "Team" "text" "maxlength=40"}}{{input .D.F "user" "User name here, if any" "text" "maxlength=60"}}</div>
+<p class="hint">The user name keeps people from certifying themselves.</p>
+{{if .D.ID}}{{checkbox .D.F "active" "Active"}}<p class="hint">Deactivating takes the person out of coming plans and open trainings. The records stay.</p>{{end}}
+<button type="submit">Save</button></form>
+{{end}}

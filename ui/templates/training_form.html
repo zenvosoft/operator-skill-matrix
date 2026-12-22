@@ -1,0 +1,7 @@
+{{define "content"}}
+<h1>Plan a training</h1>
+<form method="post" class="card">{{csrf .}}{{formerror .D.F}}
+<div class="form-grid">{{choose .D.F "operator_id" "Person" .D.People "required"}}{{choose .D.F "skill_id" "Skill" .D.Skills "required"}}{{choose .D.F "level" "Target level" .D.Levels "required"}}{{choose .D.F "trainer_id" "Trainer (empty: outside or not known)" .D.People}}{{input .D.F "due" "Finished by" "date" "required"}}</div>
+{{input .D.F "note" "Note" "text" "maxlength=500"}}
+<button type="submit">Plan</button></form>
+{{end}}

@@ -1,0 +1,12 @@
+{{define "content"}}
+<div class="page-head"><h1>Skill matrix{{if not .D.Today}} on {{.D.M.Day}}{{end}}</h1><div class="actions"><button type="button" class="ghost" data-print>Print</button><a class="button ghost" href="{{.D.Export}}">Export CSV</a></div></div>
+<form method="get" class="filters"><input type="date" name="day" value="{{.D.M.Day}}" aria-label="Day">
+<select name="team" aria-label="Team"><option value="">Any team</option>{{range .D.M.Teams}}<option{{if eq . $.D.Team}} selected{{end}}>{{.}}</option>{{end}}</select>
+<select name="category" aria-label="Category"><option value="">Any category</option>{{range .D.M.Categories}}<option{{if eq . $.D.Category}} selected{{end}}>{{.}}</option>{{end}}</select><button type="submit">Show</button></form>
+<div class="legend"><span><span class="lv lv1">1</span> in training</span><span><span class="lv lv2">2</span> with support</span><span><span class="lv lv3">3</span> alone</span><span><span class="lv lv4">4</span> can train</span><span><span class="lv lv3 soon">3</span> ends soon</span><span><span class="lv expired">3</span> no longer valid</span></div>
+{{if and .D.M.Rows .D.M.Skills}}<div class="table-wrap"><table class="matrix"><thead><tr><th>Person</th>{{range .D.M.Skills}}<th><a href="/skills/{{.Skill.ID}}" title="{{.Skill.Name}}">{{.Skill.Code}}</a></th>{{end}}<th>Alone</th></tr></thead>
+<tbody>{{range .D.M.Rows}}{{$o := .Operator}}<tr><td><a href="/operators/{{$o.ID}}">{{$o.Name}}</a> <span class="hint">{{$o.Team}}</span></td>{{range .Cells}}<td>{{if can $ "supervisor"}}<a class="lv {{if .Level}}lv{{.Level}}{{end}} {{.State}}" href="/operators/{{$o.ID}}/certify?skill={{.SkillID}}" title="{{.Text}}">{{if eq .State "none"}}·{{else}}{{.Cert.Level}}{{end}}</a>{{else}}<span class="lv {{if .Level}}lv{{.Level}}{{end}} {{.State}}" title="{{.Text}}">{{if eq .State "none"}}·{{else}}{{.Cert.Level}}{{end}}</span>{{end}}</td>{{end}}<td>{{.Alone}}</td></tr>{{end}}</tbody>
+<tfoot><tr><td>Can work alone, whole site</td>{{range .D.M.Skills}}<td>{{.Alone}} / {{.Skill.Target}}{{if .Missing}} {{badge "bad" (printf "-%d" .Missing)}}{{end}}</td>{{end}}<td></td></tr><tr><td>Can train</td>{{range .D.M.Skills}}<td>{{.Trainers}}</td>{{end}}<td></td></tr></tfoot></table></div>
+{{else}}<p class="empty">Nothing to show. Add people and skills first.</p>{{end}}
+<p class="hint">Alone = level 3 or 4 and valid on this day. The figures at the bottom count all active people, also when a team is selected. A day in the past shows today's people with the assessments made until that day.</p>
+{{end}}
